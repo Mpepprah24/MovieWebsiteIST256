@@ -1,0 +1,116 @@
+/* Basic Reset */
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #ecf0f1;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+    margin: 0;
+    padding: 0;
+}
+
+/* Main Container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-radius: 8px;
+    border: 1px solid #f1c40f;
+}
+
+/* Image Styling */
+.hero-img {
+    display: block;
+    margin: 0 auto 20px auto;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 3px solid #f1c40f;
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+}
+
+/* Typography */
+h1 {
+    color: #f1c40f;
+    border-bottom: 2px solid #e74c3c;
+    padding-bottom: 10px;
+    font-family: 'Cinema', 'Segoe UI', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+h2 {
+    color: #e74c3c;
+    margin-top: 30px;
+    font-family: 'Cinema', 'Segoe UI', sans-serif;
+    letter-spacing: 2px;
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    line-height: 1.8;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Links */
+a {
+    color: #e74c3c;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #f1c40f;
+    text-decoration: underline;
+}
+
+/* Horizontal Rule */
+hr {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #f1c40f, #e74c3c, #f1c40f, transparent);
+    margin: 25px 0;
+}
+
+/* Email Link styling */
+.contact-link {
+    font-weight: bold;
+    color: #f1c40f;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    background-color: #4A2E2B;
+    border-radius: 4px;
+    border: 1px solid #f1c40f;
+}
+
+nav li {
+    padding: 15px 20px;
+}
+
+/* Link Styling */
+nav a, nav li {
+    color: #F2E8C9;
+    text-decoration: none;
+    font-family: sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+nav li:hover {
+    background-color: #8C6239;
+}
+
+nav a:hover {
+    color: #f1c40f;
+}

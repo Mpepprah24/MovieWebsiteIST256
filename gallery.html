@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css" type="text/css">
+<title>Movie Posters Gallery - Silver Screen Chronicles</title>
+<style>
+    /* Gallery specific styles */
+    body {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+    }
+    
+    .gallery-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin: 30px 0;
+    }
+    
+    .gallery-item {
+        text-align: center;
+        transition: transform 0.3s ease;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid rgba(241, 196, 15, 0.3);
+    }
+    
+    .gallery-item:hover {
+        transform: scale(1.05);
+        border-color: #f1c40f;
+        box-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+    }
+    
+    .gallery-img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        margin: 0 auto;
+        display: block;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border: 2px solid #f1c40f;
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .gallery-img:hover {
+        box-shadow: 0 0 30px rgba(241, 196, 15, 0.5);
+    }
+    
+    .movie-title {
+        margin-top: 15px;
+        font-weight: bold;
+        color: #f1c40f;
+        font-size: 1.1em;
+        letter-spacing: 1px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .gallery-header {
+        text-align: center;
+        margin: 30px 0 20px 0;
+        color: #e74c3c;
+        font-size: 2.5em;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+    }
+    
+    /* Existing styles from styles.css - matching other pages */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #ecf0f1;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+        margin: 0;
+        padding: 0;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 30px;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border-radius: 8px;
+        border: 1px solid #f1c40f;
+    }
+    
+    .hero-img {
+        display: block;
+        margin: 0 auto 20px auto;
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 3px solid #f1c40f;
+        box-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+    }
+    
+    nav ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        background-color: #4A2E2B;
+        border-radius: 4px;
+        border: 1px solid #f1c40f;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav li {
+        padding: 15px 20px;
+    }
+    
+    nav a, nav li {
+        color: #F2E8C9;
+        text-decoration: none;
+        font-family: sans-serif;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    nav li:hover {
+        background-color: #8C6239;
+    }
+    
+    nav a:hover {
+        color: #f1c40f;
+    }
+    
+    hr {
+        border: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #f1c40f, #e74c3c, #f1c40f, transparent);
+        margin: 25px 0;
+    }
+    
+    h1 {
+        color: #f1c40f;
+        border-bottom: 2px solid #e74c3c;
+        padding-bottom: 10px;
+        text-align: center;
+        font-size: 2.2em;
+        letter-spacing: 3px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    /* Links - matching other pages */
+    a {
+        color: #e74c3c;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    
+    a:hover {
+        color: #f1c40f;
+        text-decoration: underline;
+    }
+    
+    p {
+        color: #ecf0f1;
+    }
+    
+    /* Bottom Navigation */
+    .bottom-nav {
+        margin-top: 30px;
+        text-align: center;
+    }
+    
+    .bottom-nav ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        background-color: #4A2E2B;
+        border-radius: 4px;
+        border: 1px solid #f1c40f;
+        flex-wrap: wrap;
+    }
+    
+    .bottom-nav li {
+        padding: 12px 20px;
+    }
+    
+    .bottom-nav a {
+        color: #F2E8C9;
+        text-decoration: none;
+        font-family: sans-serif;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .bottom-nav li:hover {
+        background-color: #8C6239;
+    }
+    
+    .bottom-nav a:hover {
+        color: #f1c40f;
+    }
+    
+    .back-to-top {
+        margin-top: 15px;
+    }
+    
+    .back-to-top a {
+        color: #f1c40f;
+        font-size: 0.9em;
+    }
+
+    /* Responsive design for gallery */
+    @media (max-width: 1000px) {
+        .gallery-container {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    
+    @media (max-width: 750px) {
+        .gallery-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 500px) {
+        .gallery-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .gallery-img {
+            height: 400px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <img src="movieslogo.jpg" alt="Silver Screen Chronicles Logo" class="hero-img">
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Home Page</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+    
+    <hr>
+    
+    <h1>Cinematic Masterpieces Gallery</h1>
+    <p style="text-align: center; margin-bottom: 30px;">Explore our collection of iconic film posters from cinema history</p>
+    
+    <div class="gallery-container">
+        <div class="gallery-item">
+            <img src="TheEmpireStrikesBackjpg.jpg" alt="The Empire Strikes Back" class="gallery-img">
+            <div class="movie-title">The Empire Strikes Back (1980)</div>
+        </div>
+        
+        <div class="gallery-item">
+            <img src="BlackPanther.jpg" alt="Black Panther" class="gallery-img">
+            <div class="movie-title">Black Panther (2018)</div>
+        </div>
+        
+        <div class="gallery-item">
+            <img src="BackToTheFuture.jpg" alt="Back To The Future" class="gallery-img">
+            <div class="movie-title">Back To The Future (1985)</div>
+        </div>
+        
+        <div class="gallery-item">
+            <img src="Godfather.jpg" alt="The Godfather" class="gallery-img">
+            <div class="movie-title">The Godfather (1972)</div>
+        </div>
+        
+        <div class="gallery-item">
+            <img src="PulpFiction.jpg" alt="Pulp Fiction" class="gallery-img">
+            <div class="movie-title">Pulp Fiction (1994)</div>
+        </div>
+        
+        <div class="gallery-item">
+            <img src="OnceUponATimeInHollywood.jpg" alt="Once Upon a Time in Hollywood" class="gallery-img">
+            <div class="movie-title">Once Upon a Time in Hollywood (2019)</div>
+        </div>
+        
+        <div class="gallery-item">
+            <img src="SpiritedAway.jpg" alt="Spirited Away" class="gallery-img">
+            <div class="movie-title">Spirited Away (2001)</div>
+        </div>
+        
+        <div class="gallery-item">
+            <img src="ThePrinceofEgypt.jpg" alt="The Prince of Egypt" class="gallery-img">
+            <div class="movie-title">The Prince of Egypt (1998)</div>
+        </div>
+    </div>
+    
+    <hr>
+    <p style="text-align: center; font-style: italic;">"Movies are memories that last a lifetime" - Silver Screen Chronicles</p>
+    
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="heart.html">Heart</a></li>
+        </ul>
+        <div class="back-to-top">
+            <a href="#">↑ Back to Top</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
